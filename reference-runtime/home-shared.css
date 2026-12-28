@@ -1,0 +1,4 @@
+:root { --footer-reveal: 90svh; }
+@media (max-width: 991px) { :root { --footer-reveal: 60svh; } }
+@media (max-width: 767px) { :root { --footer-reveal: 30svh; } }
+.post_footer_spacer { height: calc(var(--footer-reveal) + 50vh - var(--post-footer-h, 0px)); }

@@ -1,0 +1,409 @@
+:root { --site-system-font: "MiSans", "MiSans Latin VF", "MiSans Latin", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+html:lang(zh), html:lang(zh) body, html:lang(zh) body * { font-family: var(--site-system-font) !important; }
+/* A single opaque navigation surface; a hairline divider sits under it. */
+.nav-pill, .nav_component .nav_desktop_contain, .nav_component .nav_desktop_layout,
+.nav_component .nav_links_component, .nav_component .nav_links_wrap,
+.nav_mobile_wrap, .nav_mobile_contain { background-color:transparent !important; border-radius:0 !important; }
+.nav-pill a.active { background:transparent; }
+.nav-pill a:hover, .nav-pill a:focus-visible { background:#e2e2e2; }
+.nav_component { background:#fff !important; border-bottom:1px solid rgba(110,110,110,.24); }
+.nav_component.is-dark { background:#000 !important; border-bottom-color:rgba(255,255,255,.18); color:#fff; }
+.nav_component.nav-hero-surface { background-color:var(--nav-hero-accent, #ffffff) !important; }
+.nav_component.is-dark .nav_links_text { color:#fff; }
+.nav_component.is-dark .reference-language { color:#fff; }
+.nav_component.is-dark .reference-logo { filter:invert(1); }
+.nav_component.is-dark .nav_links_link:hover,
+.nav_component.is-dark .nav_links_link:focus-visible { background:rgba(255,255,255,.14); }
+.nav_component .nav_links_link:hover, .nav_component .nav_links_link:focus-visible { background:rgba(128,128,128,.18); border-radius:4px; }
+/* Contact page: keep the fixed navigation on the same lime surface as the hero */
+.contact_hero_wrap { --_theme---background:#e1ff69; --_theme---text:var(--swatch--dark-900); --_theme---border:var(--swatch--dark-900); }
+body:has(.contact_hero_wrap) .nav_component { background:#e1ff69 !important; border-bottom-color:rgba(0,0,0,.18); color:var(--swatch--dark-900); }
+body:has(.contact_hero_wrap) .nav_component .nav_links_text,
+body:has(.contact_hero_wrap) .nav_component .reference-language { color:var(--swatch--dark-900); }
+body:has(.contact_hero_wrap) .nav_component .reference-logo { filter:none; }
+body:has(.contact_hero_wrap) .nav_component .nav_links_link:hover,
+body:has(.contact_hero_wrap) .nav_component .nav_links_link:focus-visible { background:rgba(0,0,0,.10); }
+.header-tools .language-switch { display:none !important; }
+.reference-language {
+  position:fixed !important; top:10px !important; right:18px !important; bottom:auto !important;
+  z-index:1100; min-width:44px; height:32px; padding:0 8px !important;
+  border:0 !important; border-radius:4px !important; background:transparent !important;
+  color:inherit; font:500 13px/1 var(--site-system-font) !important; cursor:pointer;
+  transition:background .2s ease;
+}
+.reference-language:hover, .reference-language:focus-visible { background:rgba(128,128,128,.18) !important; }
+@media(max-width:760px) {
+  .reference-language { top:8px !important; right:8px !important; }
+  .nav_desktop_contain { padding-right:0 !important; }
+  .nav_mobile_contain { padding-right:58px !important; }
+}
+.nav_component .nav_links_link.w--current { background:transparent; }
+.nav_component .nav_links_link.w--current:hover { background:rgba(128,128,128,.18); }
+.nav_mobile_wrap { border-bottom:1px solid rgba(110,110,110,.24); }
+.nav_component.is-dark .nav_mobile_wrap { border-bottom-color:rgba(255,255,255,.18); }
+@media(max-width:760px) {
+  .site-header .nav-pill { top:42px; }
+}
+/* Remove the reference navigation's frosted surfaces, including the empty clock slot. */
+.nav_component .nav_links_wrap, .nav_component .nav_links_component,
+.nav_component .nav_actions_wrap, .nav_component .nav_desktop_contain,
+.nav_component .nav_desktop_layout, .nav_mobile_wrap, .nav_mobile_contain,
+.nav_mobile_menu_wrap, .nav_mobile_menu_scroll {
+  background: transparent !important; -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important; box-shadow: none !important;
+}
+.nav_component .nav_actions_wrap:has(.clock_wrap) { display:none !important; }
+.nav_component .nav_links_link:not(:hover):not(:focus-visible),
+.nav-pill a:not(:hover):not(:focus-visible) { background:transparent !important; }
+.reference-language {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  text-align:center !important; line-height:1 !important; box-sizing:border-box;
+  width:44px; min-width:44px; padding:0 !important;
+}
+.reference-language::before, .reference-language::after { content:none !important; display:none !important; }
+.reference-logo { display:block; height:28px; width:auto; object-fit:contain; }
+.nav_desktop_logo, .nav_mobile_logo { display:inline-flex; align-items:center; }
+html:lang(zh) body .wordmark { font-family:var(--display, "Arial Black", Arial, sans-serif) !important; }
+/* Chinese typesetting uses native glyphs and comfortable line spacing. */
+/* Replace Helvetica / FK Roman with locally installed MiSans. */
+:root {
+  --_typography---font--primary-family: "MiSans Latin VF", "MiSans Latin", "MiSans", Arial, sans-serif;
+  --_typography---font--tertiary-family: "MiSans Latin VF", "MiSans Latin", "MiSans", Arial, sans-serif;
+}
+.footer_group_title { font-weight: 500; }
+.footer_bottom_text { font-weight: 500; }
+.footer_link_text { font-family: "MiSans Latin VF", "MiSans Latin", "MiSans", Arial, sans-serif; font-weight: 400; }
+.footer_bottom_link_text { font-weight: 500; }
+.contact_hero_link { font-weight: 400; }
+html:lang(zh) body { letter-spacing:0; }
+html:lang(zh) :is(.projects_hero_title,.projects_intro_title,.contact_hero_title,.footer_heading,.post_footer_title,.u-text-style-display,.u-text-style-h2) {
+  letter-spacing:0 !important; line-height:1.15 !important; overflow-wrap:anywhere;
+}
+/* Micro leading (.8) headings clip Chinese full-width glyphs; relax them in zh. */
+html:lang(zh) :is(
+  .u-heading.w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0,
+  .u-heading.w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4,
+  .u-heading.w-variant-433d40c6-c261-f13f-c899-61d2cadf150f,
+  .u-heading.w-variant-701c4b6c-37cf-de59-d80d-80a1822c4994
+) { letter-spacing:0 !important; line-height:1.15 !important; }
+html:lang(zh) :is(
+  .u-heading.w-variant-792802b6-ccdb-f982-5023-5fa970cf03d0,
+  .u-heading.w-variant-41c609dc-9c80-9eef-75df-03bf0eea00b4,
+  .u-heading.w-variant-433d40c6-c261-f13f-c899-61d2cadf150f,
+  .u-heading.w-variant-701c4b6c-37cf-de59-d80d-80a1822c4994
+) :is(h1,h2,h3,h4,strong) { line-height:1.15 !important; }
+/* Split reveal word-masks clip tall Chinese glyphs vertically; release the clip in zh. */
+html:lang(zh) .gsap_split_word-mask { overflow: visible !important; }
+html:lang(zh) :is(.projects_hero_title,.contact_hero_title) { font-size:clamp(46px,9vw,150px) !important; }
+html:lang(zh) .contact_hero_title_line { line-height:1.12 !important; }
+html:lang(zh) :is(.team_card_bio,.accordion_content_text,.projects_hero_baseline,.footer_link_text,.contact_hero_link) {
+  letter-spacing:0 !important; line-height:1.65 !important; overflow-wrap:anywhere;
+}
+html:lang(zh) :is(.list-tagline,.list-category,.footer_link_text,.card-subtitle) { font-weight: 300; }
+html:lang(zh) .team_card_heading { line-height:1.4 !important; }
+html:lang(zh) .clients_title { display:block; }
+html:lang(zh) .clients_title_line { line-height:1.15 !important; display:inline; }
+html:lang(zh) .clients_title_line.is-2 { margin-left:.25em; }
+html:lang(zh) .nav_links_text { font-size:14px !important; }
+html:lang(zh) .footer_heading { text-transform:none; }
+html:lang(zh) .post_footer_title { white-space:normal; }
+.post_footer_title { font-weight: 700; }
+.team_card_wrap { display:block; color:inherit; text-decoration:none; }
+.team_card_visual_wrap { position:relative; width:100%; aspect-ratio:1080/1350; overflow:hidden; background:transparent; }
+.team_card_visual_img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:transparent; display:block; }
+@media(max-width:760px) {
+  html:lang(zh) .nav_links_text { font-size:13px !important; }
+  html:lang(zh) .footer_heading { font-size:clamp(32px,8vw,60px) !important; }
+}
+/* Clients logo wall: two-row marquee + hover spotlight */
+.clients_section { color: var(--ink, #050505); }
+.clients_title { margin:0 0 2.25rem; }
+.clients_title_line { display:block; font-size:var(--_typography---font-size--h2, clamp(2.25rem,5vw,5rem)); font-weight:800; line-height:var(--_typography---line-height--micro, .8); }
+.clients_grid {
+  display:flex; flex-direction:column; gap:1.5rem; overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image:linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.clients_row { display:flex; width:max-content; will-change:transform; }
+.clients_row.is-reverse { animation-direction:reverse; }
+.clients_row_track { display:flex; align-items:center; gap:5rem; padding-right:5rem; }
+.clients_row.is-forward { animation:clients-marquee 48s linear infinite; }
+.clients_row.is-reverse { animation:clients-marquee 60s linear infinite; }
+.clients_grid:hover .clients_row, .clients_grid:focus-within .clients_row { animation-play-state:paused; }
+@keyframes clients-marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+.clients_item {
+  flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+  width:240px; aspect-ratio:458/320; padding:0;
+  border:1px solid transparent; border-radius:16px; background:transparent;
+  transition:background-color .35s ease, border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+}
+.clients_logo {
+  max-height:200px; max-width:100%; width:100%; height:auto; object-fit:contain; display:block;
+  filter:grayscale(1) contrast(1.05); opacity:.55;
+  transition:opacity .35s ease, filter .35s ease, transform .35s ease;
+}
+.clients_item:hover { background:transparent; border-color:transparent; box-shadow:none; transform:translateY(-3px); }
+.clients_item:hover .clients_logo { opacity:1; filter:grayscale(0) contrast(1); transform:scale(1.05); }
+@media(max-width:1000px) { .clients_item { width:170px; } }
+@media(max-width:680px) {
+  .clients_grid { gap:1.1rem; -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); }
+  .clients_item { width:140px; padding:0 1rem; }
+  .clients_title { margin-bottom:1.5rem; }
+  .clients_row.is-forward { animation-duration:36s; }
+  .clients_row.is-reverse { animation-duration:46s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .clients_grid { mask-image:none; -webkit-mask-image:none; }
+  .clients_row { width:100%; flex-wrap:wrap; animation:none !important; }
+  .clients_row_track { width:100%; flex-wrap:wrap; gap:1rem; padding-right:0; }
+  .clients_item { flex:1 1 150px; width:auto; }
+  .clients_logo { filter:grayscale(0); opacity:.9; }
+}
+/* Case detail: hide banner cover image, standalone intro block, accordion info list, and bottom result summary */
+.projects_banner_wrap, .projects_intro_wrap, .projects_outro_wrap, .projects_accordion_wrap { display:none !important; }
+/* Case detail: artwork keeps the original content/cover width (u-container), stacked vertically with no gaps. */
+.projects_brief_visual_wrap { grid-column: 1 / -1; }
+.projects_media_contain,
+.projects_brief_contain {
+  max-width: var(--max-width--main);
+  width: calc(100% - var(--site--margin) * 2);
+}
+/* All signature artwork, including the first two previews, uses the same two-column layout. */
+/* All case artwork, including the first two previews, fills its media item. */
+.projects_brief_visual_list .projects_media_item,
+.projects_brief_visual_list .projects_media_visual,
+.projects_brief_visual_list .projects_media_img { width: 100% !important; }
+body[data-project-slug="email-signature"] .projects_brief_visual_list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 !important;
+  align-items: start;
+}
+body[data-project-slug="email-signature"] .projects_brief_visual_list .projects_media_item,
+body[data-project-slug="email-signature"] .projects_brief_visual_list .projects_media_visual { width: 100% !important; }
+@media(max-width: 767px) {
+  body[data-project-slug="email-signature"] .projects_brief_visual_list { grid-template-columns: 1fr; }
+}
+body[data-project-slug="email-signature"] .projects_brief_wrap {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+body[data-project-slug="email-signature"] .projects_brief_contain,
+body[data-project-slug="email-signature"] .projects_brief_layout,
+body[data-project-slug="email-signature"] .projects_brief_visual_wrap {
+  gap: 0 !important;
+}
+body[data-project-slug="email-signature"] .projects_brief_visual_wrap {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+body[data-project-slug="email-signature"] .projects_brief_visual_wrap + .projects_media_layout {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+body[data-project-slug="email-signature"] .projects_media_contain {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+body[data-project-slug="email-signature"] .projects_media_layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px !important;
+  align-items: start;
+}
+/* Red packet: two-column gallery so narrow portrait boards sit side by side. */
+body[data-project-slug="gate-red-packet"] .projects_media_layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px !important;
+  align-items: start;
+}
+body[data-project-slug="gate-red-packet"] .projects_media_item.is-full { grid-column: 1 / -1 !important; }
+body[data-project-slug="gate-red-packet"] .projects_media_item.is-half { grid-column: auto; }
+@media(max-width: 767px) {
+  body[data-project-slug="gate-red-packet"] .projects_media_layout { grid-template-columns: 1fr; }
+}
+body[data-project-slug="email-signature"] .projects_media_item,
+body[data-project-slug="email-signature"] .projects_media_item.is-full,
+body[data-project-slug="email-signature"] .projects_media_item.is-two-thirds,
+body[data-project-slug="email-signature"] .projects_media_item.is-half,
+body[data-project-slug="email-signature"] .projects_media_item.is-third {
+  width: 100% !important;
+}
+body[data-project-slug="email-signature"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_visual,
+body[data-project-slug="email-signature"] .projects_media_item:has(.projects_media_visual.is-ratio-square) .projects_media_visual { width: 100% !important; }
+@media(max-width: 767px) {
+  body[data-project-slug="email-signature"] .projects_media_layout { grid-template-columns: 1fr; }
+}
+.projects_media_item,
+.projects_media_item.is-full,
+.projects_media_item.is-two-thirds,
+.projects_media_item.is-half,
+.projects_media_item.is-third {
+  grid-column: auto !important;
+  width: 100% !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  display: flex;
+  justify-content: center;
+}
+.projects_media_visual {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+}
+.projects_media_img,
+.projects_media_video {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+/* Tall portrait boards sit in a centered narrower column; near-square boards take most of the row. */
+.projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_visual { width: 100% !important; }
+.projects_media_item:has(.projects_media_visual.is-ratio-square) .projects_media_visual { width: 78% !important; }
+/* Gate home: cross-platform comparison spans full; two H5 boards sit side by side, equal height, widths follow their native ratio. */
+body[data-project-slug="gate-home"] .projects_media_layout {
+  display: grid;
+  grid-template-columns: 3.94fr 1fr;
+  gap: 8px !important;
+  align-items: stretch;
+}
+body[data-project-slug="gate-home"] .projects_media_item.is-full { grid-column: 1 / -1 !important; }
+body[data-project-slug="gate-home"] .projects_media_item.is-half { grid-column: auto; }
+body[data-project-slug="gate-home"] .projects_media_item.is-half:nth-of-type(2) { grid-column: 1 !important; }
+body[data-project-slug="gate-home"] .projects_media_item.is-half:nth-of-type(3) { grid-column: 2 !important; }
+body[data-project-slug="gate-home"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_visual { width: 100% !important; height: 100%; }
+body[data-project-slug="gate-home"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_img { object-fit: contain; height: 100%; }
+@media(max-width: 767px) {
+  body[data-project-slug="gate-home"] .projects_media_layout { grid-template-columns: 1fr; }
+  body[data-project-slug="gate-home"] .projects_media_item.is-half { grid-column: 1 / -1; }
+}
+/* Gate Social: restore the full-width vertical artwork gallery. */
+body[data-project-slug="gate-social"] .projects_media_layout {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+body[data-project-slug="gate-social"] .projects_media_item,
+body[data-project-slug="gate-social"] .projects_media_item.is-full,
+body[data-project-slug="gate-social"] .projects_media_item.is-half,
+body[data-project-slug="gate-social"] .projects_media_item.is-two-thirds,
+body[data-project-slug="gate-social"] .projects_media_item.is-third {
+  grid-column: auto !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
+}
+body[data-project-slug="gate-social"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_visual { width: 100% !important; height: auto !important; }
+body[data-project-slug="gate-social"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_img { object-fit: contain !important; height: auto !important; }
+/* Bitget: restore the full-width vertical artwork gallery. */
+body[data-project-slug="bitget"] .projects_media_layout {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+body[data-project-slug="bitget"] .projects_media_item,
+body[data-project-slug="bitget"] .projects_media_item.is-full,
+body[data-project-slug="bitget"] .projects_media_item.is-half,
+body[data-project-slug="bitget"] .projects_media_item.is-two-thirds,
+body[data-project-slug="bitget"] .projects_media_item.is-third {
+  grid-column: auto !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
+}
+body[data-project-slug="bitget"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_visual { width: 100% !important; height: auto !important; }
+body[data-project-slug="bitget"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_img { object-fit: contain !important; height: auto !important; }
+/* Zhaopin: restore the full-width vertical artwork gallery. */
+body[data-project-slug="zhaopin"] .projects_media_layout {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+body[data-project-slug="zhaopin"] .projects_media_item,
+body[data-project-slug="zhaopin"] .projects_media_item.is-full,
+body[data-project-slug="zhaopin"] .projects_media_item.is-half,
+body[data-project-slug="zhaopin"] .projects_media_item.is-two-thirds,
+body[data-project-slug="zhaopin"] .projects_media_item.is-third {
+  grid-column: auto !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
+}
+body[data-project-slug="zhaopin"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_visual { width: 100% !important; height: auto !important; }
+body[data-project-slug="zhaopin"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_img { object-fit: contain !important; height: auto !important; }
+/* Offer Card: restore the full-width vertical artwork gallery. */
+body[data-project-slug="offer-card"] .projects_media_layout {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+body[data-project-slug="offer-card"] .projects_media_item,
+body[data-project-slug="offer-card"] .projects_media_item.is-full,
+body[data-project-slug="offer-card"] .projects_media_item.is-half,
+body[data-project-slug="offer-card"] .projects_media_item.is-two-thirds,
+body[data-project-slug="offer-card"] .projects_media_item.is-third {
+  grid-column: auto !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
+}
+body[data-project-slug="offer-card"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_visual { width: 100% !important; height: auto !important; }
+body[data-project-slug="offer-card"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_img { object-fit: contain !important; height: auto !important; }
+/* Shangde App: restore the full-width vertical artwork gallery. */
+body[data-project-slug="shangde-app"] .projects_media_layout {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+body[data-project-slug="shangde-app"] .projects_media_item,
+body[data-project-slug="shangde-app"] .projects_media_item.is-full,
+body[data-project-slug="shangde-app"] .projects_media_item.is-half,
+body[data-project-slug="shangde-app"] .projects_media_item.is-two-thirds,
+body[data-project-slug="shangde-app"] .projects_media_item.is-third {
+  grid-column: auto !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
+}
+body[data-project-slug="shangde-app"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_visual { width: 100% !important; height: auto !important; }
+body[data-project-slug="shangde-app"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_img { object-fit: contain !important; height: auto !important; }
+/* Shangde B-End SaaS & Yonyou: restore the full-width vertical artwork gallery. */
+body[data-project-slug="shangde-b-saas"] .projects_media_layout,
+body[data-project-slug="yonyou"] .projects_media_layout {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+body[data-project-slug="shangde-b-saas"] .projects_media_item,
+body[data-project-slug="shangde-b-saas"] .projects_media_item.is-full,
+body[data-project-slug="shangde-b-saas"] .projects_media_item.is-half,
+body[data-project-slug="shangde-b-saas"] .projects_media_item.is-two-thirds,
+body[data-project-slug="shangde-b-saas"] .projects_media_item.is-third,
+body[data-project-slug="yonyou"] .projects_media_item,
+body[data-project-slug="yonyou"] .projects_media_item.is-full,
+body[data-project-slug="yonyou"] .projects_media_item.is-half,
+body[data-project-slug="yonyou"] .projects_media_item.is-two-thirds,
+body[data-project-slug="yonyou"] .projects_media_item.is-third {
+  grid-column: auto !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
+}
+body[data-project-slug="shangde-b-saas"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_visual,
+body[data-project-slug="yonyou"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_visual { width: 100% !important; height: auto !important; }
+body[data-project-slug="shangde-b-saas"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_img,
+body[data-project-slug="yonyou"] .projects_media_item:has(.projects_media_visual.is-ratio-portrait) .projects_media_img { object-fit: contain !important; height: auto !important; }
+/* Next-project CTA: text adapts to the per-project accent background */
+.projects_next_wrap.is-dark .projects_next_title,
+.projects_next_wrap.is-dark .projects_next_link_text { color:#fff !important; }
+.projects_next_wrap.is-light .projects_next_title,
+.projects_next_wrap.is-light .projects_next_link_text { color:#0a0a0a !important; }
